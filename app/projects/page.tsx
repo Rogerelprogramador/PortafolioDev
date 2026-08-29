@@ -12,56 +12,35 @@ type Project = {
 const proyectos: Project[] = [
   {
     id: 1,
-    titulo: "Portal BI Embebido Power BI",
+    titulo: "Monitoreo de operaciones en campo",
     descripcion:
-      "Desarrollo de portal Business Intelligence para embeber dashboards de Power BI utilizando tokens de Azure Embedded, permitiendo compartir analítica avanzada a múltiples usuarios usando una sola licencia Power BI Pro, optimizando costos de licenciamiento empresarial.",
+      "Implementación de módulos de visitas, asistencia, inventario, reportería Trade Marketing, geolocalización y control de cumplimiento. Los dashboards permiten analizar productividad, cobertura, objetivos diarios, stock, quiebres y puntos de venta.",
     tecnologias: [
+      "AppSheet",
+      "Google Apps Script",
       "Power BI",
-      "Azure",
-      "Embedded Analytics",
-      "Token Auth",
-      "Business Intelligence",
+      "Microsoft Fabric",
     ],
   },
-
   {
     id: 2,
-    titulo: "Sistema Web Resegol",
+    titulo: "Portales web de Business Intelligence",
     descripcion:
-      "Sistema web desarrollado en PHP para la gestión de reservas de canchas sintéticas con monitoreo en tiempo real y dashboards BI para analizar ocupación y rendimiento.",
-    tecnologias: ["PHP", "MySQL", "BI"],
+      "Desarrollo de portales para embeber y distribuir dashboards de Power BI a clientes internos y externos, con autenticación, generación de tokens y control de acceso a reportes según usuario, cliente o área operativa.",
+    tecnologias: [
+      "Power BI Embedded",
+      "Microsoft Fabric",
+      "Azure AD",
+      "Node.js",
+      "Google Apps Script",
+    ],
   },
-
   {
     id: 3,
-    titulo: "Censo de EDF (Nacional)",
+    titulo: "Automatización de comunicaciones e inscripciones",
     descripcion:
-      "Aplicación móvil basada en Google AppSheet y Apps Script para el censo nacional de EDF en puntos de venta, con analítica de datos y dashboards BI.",
-    tecnologias: ["AppSheet", "Apps Script", "Cloud", "BI"],
-  },
-
-  {
-    id: 4,
-    titulo: "Reportes de Ventas Trade Marketing",
-    descripcion:
-      "Aplicación móvil para el reporte cuantificable de ventas en PDVs con analítica avanzada y dashboards BI para analizar tendencias comerciales.",
-    tecnologias: ["AppSheet", "Apps Script", "Power BI"],
-  },
-
-  {
-    id: 5,
-    titulo: "Reposiciones y Censo de Clientes",
-    descripcion:
-      "Aplicación móvil para registrar reposiciones, visitas, asistencia y censo de clientes en PDVs con analítica integrada.",
-    tecnologias: ["AppSheet", "Cloud", "Analytics"],
-  },
-
-  {
-    id: 6,
-    titulo: "Relevos de Precio",
-    descripcion:
-      "Aplicación móvil para el monitoreo de precios en PDVs con analítica de mercado y dashboards para análisis competitivo.",
-    tecnologias: ["AppSheet", "Data Analytics", "BI"],
+      "Creación de flujos para envío masivo y personalizado de correos con plantillas HTML, adjuntos e información logística. Incluye formularios de inscripción y confirmaciones automatizadas para ASOBOGH y Human Value.",
+    tecnologias: ["Google Apps Script", "Google Workspace", "Webhooks", "HTML"],
   },
 ];
 
@@ -93,10 +72,10 @@ export default function Projects() {
             Proyectos Destacados
           </h1>
 
-          <p className="text-slate-400 max-w-2xl mx-auto">
-            Soluciones tecnológicas enfocadas en Business Intelligence,
-            automatización de procesos y desarrollo de plataformas de análisis
-            de datos para entornos empresariales.
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+            Soluciones empresariales que conectan datos, automatización y
+            desarrollo para mejorar el control operativo y acelerar la toma de
+            decisiones.
           </p>
         </motion.div>
 
@@ -113,7 +92,7 @@ export default function Projects() {
               key={proj.id}
               variants={item}
               whileHover={{ scale: 1.05 }}
-              className="group bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6 transition hover:border-indigo-500/40 hover:shadow-xl"
+              className="group bg-white/80 dark:bg-white/5 backdrop-blur-lg border border-slate-200 dark:border-white/10 rounded-xl p-6 transition hover:border-indigo-500/40 hover:shadow-xl shadow-sm dark:shadow-none"
             >
               {/* ICON */}
 
@@ -124,6 +103,7 @@ export default function Projects() {
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
+                  aria-hidden="true"
                 >
                   <path
                     strokeLinecap="round"
@@ -142,17 +122,17 @@ export default function Projects() {
 
               {/* DESCRIPTION */}
 
-              <p className="text-sm text-slate-400 leading-relaxed mb-5">
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
                 {proj.descripcion}
               </p>
 
               {/* TECH STACK */}
 
               <div className="flex flex-wrap gap-2">
-                {proj.tecnologias.map((tech, index) => (
+                {proj.tecnologias.map((tech) => (
                   <span
-                    key={index}
-                    className="text-xs px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300"
+                    key={tech}
+                    className="text-xs px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300"
                   >
                     {tech}
                   </span>

@@ -1,9 +1,9 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -17,7 +17,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="fixed top-0 w-full z-50 backdrop-blur-xl bg-black/40 border-b border-white/10">
+    <header className="fixed top-0 w-full z-50 backdrop-blur-xl bg-white/80 dark:bg-black/40 border-b border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
         {/* LOGO */}
 
@@ -26,7 +26,9 @@ export default function Navbar() {
             RB
           </div>
 
-          <span className="font-semibold text-slate-200">Roger Bilbao</span>
+          <span className="font-semibold text-slate-800 dark:text-slate-200">
+            Roger Bilbao
+          </span>
         </Link>
 
         {/* DESKTOP MENU */}
@@ -40,7 +42,7 @@ export default function Navbar() {
                 key={link.name}
                 href={link.path}
                 className={`relative transition
-${active ? "text-indigo-400" : "text-slate-300 hover:text-indigo-400"}`}
+${active ? "text-indigo-600 dark:text-indigo-400" : "text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"}`}
               >
                 {link.name}
 
@@ -60,7 +62,7 @@ ${active ? "text-indigo-400" : "text-slate-300 hover:text-indigo-400"}`}
         <div className="hidden md:block">
           <Link
             href="/contact"
-            className="px-4 py-2 rounded-lg bg-indigo-600 text-sm hover:bg-indigo-700 transition"
+            className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm hover:bg-indigo-700 transition"
           >
             Contactar
           </Link>
@@ -68,7 +70,11 @@ ${active ? "text-indigo-400" : "text-slate-300 hover:text-indigo-400"}`}
 
         {/* MOBILE BUTTON */}
 
-        <button className="md:hidden text-white" onClick={() => setOpen(!open)}>
+        <button
+          type="button"
+          className="md:hidden text-slate-800 dark:text-white"
+          onClick={() => setOpen(!open)}
+        >
           {open ? "✕" : "☰"}
         </button>
       </div>
@@ -81,7 +87,7 @@ ${active ? "text-indigo-400" : "text-slate-300 hover:text-indigo-400"}`}
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-white/10 bg-black/80 backdrop-blur-xl overflow-hidden"
+            className="md:hidden border-t border-slate-200 dark:border-white/10 bg-white/95 dark:bg-black/80 backdrop-blur-xl overflow-hidden"
           >
             <nav className="flex flex-col items-center py-6 gap-6">
               {links.map((link) => (
@@ -89,7 +95,7 @@ ${active ? "text-indigo-400" : "text-slate-300 hover:text-indigo-400"}`}
                   key={link.name}
                   href={link.path}
                   onClick={() => setOpen(false)}
-                  className="text-slate-300 hover:text-indigo-400"
+                  className="text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
                 >
                   {link.name}
                 </Link>

@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faUser,
-  faEnvelope,
-  faComment,
   faCheck,
+  faComment,
+  faEnvelope,
+  faUser,
 } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { motion } from "framer-motion";
+import { useState } from "react";
 
 type FormData = {
   name: string;
@@ -36,7 +36,7 @@ export default function Contact() {
   const [success, setSuccess] = useState(false);
 
   const validateField = (name: string, value: string) => {
-    let error;
+    let error: string | undefined;
 
     if (name === "name" && !value.trim()) {
       error = "El nombre es obligatorio";
@@ -132,19 +132,29 @@ export default function Contact() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl p-8"
+          className="bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-xl p-8 shadow-xl dark:shadow-2xl"
         >
           <h1 className="text-3xl font-bold mb-3 text-center">Contacto</h1>
 
-          <p className="text-slate-400 text-center mb-10">
-            ¿Quieres hablar de un proyecto o colaboración? Escríbeme por
-            WhatsApp o dejame un mensaje con tus datos para comunicarme contigo
-            via Correo.
+          <p className="text-slate-600 dark:text-slate-400 text-center mb-8">
+            ¿Necesitas un dashboard, automatizar un proceso o desarrollar una
+            solución empresarial? Conversemos sobre tus objetivos y el alcance
+            de tu proyecto.
           </p>
+          <div className="text-center text-sm text-slate-600 dark:text-slate-300 mb-8 space-y-1">
+            <p>Santa Cruz de la Sierra, Bolivia</p>
+            <a
+              href="mailto:rogerbilbaoquiroz@gmail.com"
+              className="text-indigo-600 dark:text-indigo-400 hover:underline"
+            >
+              rogerbilbaoquiroz@gmail.com
+            </a>
+          </div>
           <div className="flex justify-center mb-10">
             <a
               href="https://wa.me/59173693355"
               target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-3 px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-lg transition shadow-lg"
             >
               <FontAwesomeIcon icon={faWhatsapp} className="text-lg" />
@@ -187,10 +197,10 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     disabled={sending}
-                    className={`w-full pl-10 p-3 rounded-lg bg-black/30 border ${
+                    className={`w-full pl-10 p-3 rounded-lg bg-white dark:bg-black/30 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 border ${
                       errors.name
                         ? "border-red-400"
-                        : "border-white/10 focus:border-indigo-400"
+                        : "border-slate-300 dark:border-white/10 focus:border-indigo-400"
                     } outline-none transition`}
                   />
                 </div>
@@ -216,10 +226,10 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     disabled={sending}
-                    className={`w-full pl-10 p-3 rounded-lg bg-black/30 border ${
+                    className={`w-full pl-10 p-3 rounded-lg bg-white dark:bg-black/30 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 border ${
                       errors.email
                         ? "border-red-400"
-                        : "border-white/10 focus:border-indigo-400"
+                        : "border-slate-300 dark:border-white/10 focus:border-indigo-400"
                     } outline-none transition`}
                   />
                 </div>
@@ -245,10 +255,10 @@ export default function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     disabled={sending}
-                    className={`w-full pl-10 p-3 rounded-lg bg-black/30 border resize-none ${
+                    className={`w-full pl-10 p-3 rounded-lg bg-white dark:bg-black/30 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 border resize-none ${
                       errors.message
                         ? "border-red-400"
-                        : "border-white/10 focus:border-indigo-400"
+                        : "border-slate-300 dark:border-white/10 focus:border-indigo-400"
                     } outline-none transition`}
                   />
                 </div>
@@ -261,7 +271,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={sending}
-                className="w-full bg-indigo-600 py-3 rounded-lg font-medium hover:bg-indigo-700 transition"
+                className="w-full bg-indigo-600 text-white py-3 rounded-lg font-medium hover:bg-indigo-700 transition"
               >
                 {sending ? "Enviando..." : "Enviar mensaje"}
               </button>

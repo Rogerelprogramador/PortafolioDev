@@ -1,9 +1,10 @@
-import Navbar from "./components/Navbar";
 import type { Metadata } from "next";
+import Navbar from "./components/Navbar";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Portafolio Roger Bilbao",
-  description: "Portafolio personal de Roger Bilbao",
+  title: "Roger Bilbao | Data & Automation Developer · BI Analyst",
+  description:
+    "Portafolio de Roger Bilbao: Business Intelligence, Power BI, Microsoft Fabric, AppSheet, Google Apps Script y desarrollo de soluciones empresariales.",
   icons: {
     icon: "/Favicon.ico",
     shortcut: "/Favicon.ico",

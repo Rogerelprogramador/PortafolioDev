@@ -1,17 +1,17 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
 import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   const tech = [
-    "Next.js",
     "Power BI",
+    "Microsoft Fabric",
     "AppSheet",
     "Google Apps Script",
+    "Node.js",
     "SQL",
-    "Data Analytics",
   ];
 
   return (
@@ -32,7 +32,7 @@ export default function Home() {
 
             {/* marco */}
 
-            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full border border-white/20 bg-white/5 backdrop-blur-xl flex items-center justify-center overflow-hidden shadow-2xl">
+            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full border border-slate-200 dark:border-white/20 bg-white/70 dark:bg-white/5 backdrop-blur-xl flex items-center justify-center overflow-hidden shadow-2xl">
               <Image
                 src="/ROGER.jpeg"
                 alt="Roger Bilbao"
@@ -53,8 +53,8 @@ export default function Home() {
         >
           {/* badge */}
 
-          <div className="inline-block mb-6 px-4 py-2 text-sm rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 font-medium">
-            Data • Automation • Business Intelligence
+          <div className="inline-block mb-6 px-4 py-2 text-sm rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-medium">
+            Data & Automation Developer • BI Analyst
           </div>
 
           {/* titulo */}
@@ -68,18 +68,18 @@ export default function Home() {
 
           {/* subtitle */}
 
-          <p className="text-lg md:text-xl text-slate-300 max-w-xl mb-8">
-            Ingeniero de Sistemas · Data Analyst · AppSheet & Apps Script Expert
+          <p className="text-lg md:text-xl text-slate-700 dark:text-slate-300 max-w-xl mb-8">
+            Ingeniero de Sistemas especializado en Business Intelligence,
+            automatización y desarrollo de soluciones empresariales.
             <br className="hidden md:block" />
-            Project Manager · Agile Developer
           </p>
 
           {/* descripcion */}
 
-          <p className="text-slate-400 max-w-xl mb-10 leading-relaxed">
-            Ayudo a empresas a convertir datos en decisiones estratégicas
-            mediante automatización de procesos, analítica avanzada y desarrollo
-            de soluciones tecnológicas escalables.
+          <p className="text-slate-600 dark:text-slate-400 max-w-xl mb-10 leading-relaxed">
+            Diseño dashboards y modelos de datos, desarrollo aplicaciones e
+            integro plataformas para convertir requerimientos operativos en
+            productos tecnológicos medibles, escalables y orientados a negocio.
           </p>
 
           {/* botones */}
@@ -94,7 +94,7 @@ export default function Home() {
 
             <Link
               href="/contact"
-              className="px-8 py-4 border border-white/10 rounded-xl font-medium hover:bg-white/10 transition"
+              className="px-8 py-4 border border-slate-300 dark:border-white/10 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-white/10 transition"
             >
               Contáctame
             </Link>
@@ -109,7 +109,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="px-4 py-2 text-sm rounded-full bg-white/5 border border-white/10 text-slate-300 hover:border-indigo-400 transition"
+                className="px-4 py-2 text-sm rounded-full bg-white/70 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-400 transition shadow-sm dark:shadow-none"
               >
                 {t}
               </motion.span>
