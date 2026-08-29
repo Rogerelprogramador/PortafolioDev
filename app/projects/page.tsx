@@ -1,11 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 
 type Project = {
   id: number;
-  type: "operations" | "bi" | "automation";
   eyebrow: string;
   title: string;
   challenge: string;
@@ -13,37 +13,46 @@ type Project = {
   result: string;
   metric: string;
   technologies: string[];
+  images: Array<{ src: string; alt: string }>;
 };
 
 const projects: Project[] = [
   {
     id: 1,
-    type: "operations",
-    eyebrow: "OPERACIONES EN CAMPO",
-    title: "Monitoreo integral de visitas y puntos de venta",
+    eyebrow: "OPERACIONES Y TRADE MARKETING",
+    title: "Monitoreo integral de operaciones en campo",
     challenge:
-      "Centralizar la información producida por cientos de usuarios en campo y convertirla en indicadores operativos confiables.",
+      "Centralizar la información producida por cientos de usuarios y convertirla en indicadores operativos confiables.",
     solution:
-      "Módulos de visitas, asistencia, inventario, Trade Marketing, geolocalización y cumplimiento, conectados con modelos y dashboards de seguimiento.",
+      "Módulos de visitas, asistencia, inventario, ventas, geolocalización y cumplimiento conectados con dashboards de seguimiento.",
     result:
-      "Visibilidad de productividad, cobertura, objetivos diarios, stock, quiebres y desempeño por punto de venta.",
-    metric: "Hasta 7.958 visitas/mes",
+      "Visibilidad de productividad, cobertura, ventas, stock, quiebres y desempeño por punto de venta.",
+    metric: "+7.500 registros mensuales",
     technologies: [
       "AppSheet",
       "Google Apps Script",
       "Power BI",
       "Microsoft Fabric",
     ],
+    images: [
+      {
+        src: "/dashboard-operaciones-campo.png",
+        alt: "Dashboard de asistencia, visitas, geolocalización y evidencia fotográfica",
+      },
+      {
+        src: "/dashboard-ventas-trade-marketing.png",
+        alt: "Dashboard de ventas e impulsación por mercado, producto y departamento",
+      },
+    ],
   },
   {
     id: 2,
-    type: "bi",
     eyebrow: "BUSINESS INTELLIGENCE",
-    title: "Portales web para distribuir analítica de negocio",
+    title: "Portal web para distribuir tableros BI",
     challenge:
-      "Compartir dashboards con clientes internos y externos manteniendo una experiencia centralizada y accesos diferenciados.",
+      "Compartir reportes con clientes internos y externos manteniendo una experiencia centralizada y accesos diferenciados.",
     solution:
-      "Portales con Power BI Embedded, autenticación, generación de tokens y reglas de visualización según usuario, cliente o área operativa.",
+      "Portal de Business Intelligence con autenticación, catálogo de tableros y reglas de visualización según usuario, cliente o área operativa.",
     result:
       "Distribución ordenada de reportes y una experiencia de consulta adaptada a cada perfil de negocio.",
     metric: "Acceso segmentado por perfil",
@@ -54,24 +63,30 @@ const projects: Project[] = [
       "Node.js",
       "Apps Script",
     ],
+    images: [
+      {
+        src: "/portal-business-intelligence.png",
+        alt: "Portal web con catálogo centralizado de tableros de Power BI",
+      },
+    ],
   },
   {
     id: 3,
-    type: "automation",
-    eyebrow: "AUTOMATIZACIÓN",
-    title: "Comunicaciones e inscripciones automatizadas",
+    eyebrow: "DESARROLLO Y AUTOMATIZACIÓN",
+    title: "Sistema web y flujos empresariales automatizados",
     challenge:
-      "Reducir el trabajo manual de registrar participantes y distribuir información logística de manera personalizada.",
+      "Centralizar el acceso a soluciones internas y reducir tareas manuales de registro y comunicación con usuarios.",
     solution:
-      "Formularios, webhooks y flujos de correo con plantillas HTML, archivos adjuntos, invitaciones, confirmaciones y cronogramas.",
+      "Sistema web empresarial complementado con formularios, integraciones y comunicaciones automatizadas mediante plantillas y servicios conectados.",
     result:
-      "Procesos repetibles, comunicaciones consistentes y mayor trazabilidad para ASOBOGH y Human Value.",
-    metric: "Flujos personalizados end-to-end",
-    technologies: [
-      "Google Apps Script",
-      "Google Workspace",
-      "Webhooks",
-      "HTML",
+      "Una experiencia de acceso consistente y procesos repetibles con mayor trazabilidad para las operaciones.",
+    metric: "Sistema web + automatizaciones",
+    technologies: ["Node.js", "Express", "SQL", "APIs", "Google Apps Script"],
+    images: [
+      {
+        src: "/sistema-web-empresarial.png",
+        alt: "Pantalla de acceso de un sistema web empresarial desarrollado para Human Value y BPO Center",
+      },
     ],
   },
 ];
@@ -94,8 +109,8 @@ export default function Projects() {
             Soluciones construidas para operar mejor
           </h1>
           <p className="text-slate-600 dark:text-slate-400 text-lg">
-            Proyectos que combinan datos, automatización e integraciones para
-            resolver necesidades empresariales concretas.
+            Proyectos reales que combinan datos, automatización e integraciones
+            para resolver necesidades empresariales concretas.
           </p>
         </motion.div>
 
@@ -109,7 +124,7 @@ export default function Projects() {
               viewport={{ once: true, amount: 0.15 }}
               className="group bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-xl hover:border-indigo-500/30 transition motion-reduce:transform-none flex flex-col"
             >
-              <ProjectVisual type={project.type} />
+              <ProjectImage project={project} />
 
               <div className="p-5 md:p-6 flex flex-col flex-1">
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-indigo-600 dark:text-indigo-400 mb-2">
@@ -165,6 +180,26 @@ export default function Projects() {
                       </strong>{" "}
                       {project.result}
                     </div>
+                    {project.images.length > 1 && (
+                      <a
+                        href={project.images[1].src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block pt-1"
+                        aria-label={`Abrir captura: ${project.images[1].alt}`}
+                      >
+                        <Image
+                          src={project.images[1].src}
+                          alt={project.images[1].alt}
+                          width={720}
+                          height={380}
+                          className="rounded-lg border border-slate-200 dark:border-white/10 hover:opacity-90 transition"
+                        />
+                        <span className="block text-xs text-indigo-600 dark:text-indigo-400 mt-2">
+                          Ver segundo tablero ↗
+                        </span>
+                      </a>
+                    )}
                   </div>
                 </details>
               </div>
@@ -193,109 +228,27 @@ export default function Projects() {
   );
 }
 
-function ProjectVisual({ type }: { type: Project["type"] }) {
-  if (type === "operations") {
-    return (
-      <div
-        className="h-44 p-5 bg-gradient-to-br from-blue-600/20 via-indigo-500/10 to-transparent border-b border-slate-200 dark:border-white/10"
-        aria-hidden="true"
-      >
-        <div className="h-full rounded-xl bg-white/80 dark:bg-slate-950/60 border border-white/70 dark:border-white/10 p-3 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <div className="h-2 w-20 rounded bg-slate-200 dark:bg-white/10" />
-            <div className="w-6 h-6 rounded-md bg-blue-500/15 text-blue-500 flex items-center justify-center text-xs">
-              ⌖
-            </div>
-          </div>
-          <div className="grid grid-cols-3 gap-2 mb-3">
-            {["78%", "124", "92%"].map((value) => (
-              <div
-                key={value}
-                className="rounded-md bg-slate-50 dark:bg-white/5 p-2"
-              >
-                <p className="text-[10px] font-bold text-blue-600 dark:text-blue-400">
-                  {value}
-                </p>
-                <div className="h-1 mt-1 rounded bg-blue-500/20" />
-              </div>
-            ))}
-          </div>
-          <div className="h-12 flex items-end gap-1.5">
-            {[35, 55, 45, 78, 62, 88, 72, 95].map((height) => (
-              <div
-                key={height}
-                className="flex-1 rounded-t bg-gradient-to-t from-blue-600 to-indigo-400"
-                style={{ height: `${height}%` }}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "bi") {
-    return (
-      <div
-        className="h-44 p-5 bg-gradient-to-br from-purple-600/20 via-fuchsia-500/10 to-transparent border-b border-slate-200 dark:border-white/10"
-        aria-hidden="true"
-      >
-        <div className="h-full rounded-xl bg-white/80 dark:bg-slate-950/60 border border-white/70 dark:border-white/10 shadow-sm overflow-hidden">
-          <div className="h-7 border-b border-slate-200 dark:border-white/10 flex items-center gap-1.5 px-3">
-            <span className="w-2 h-2 rounded-full bg-red-400" />
-            <span className="w-2 h-2 rounded-full bg-amber-400" />
-            <span className="w-2 h-2 rounded-full bg-green-400" />
-            <div className="h-2 w-20 ml-3 bg-slate-200 dark:bg-white/10 rounded" />
-          </div>
-          <div className="grid grid-cols-[0.55fr_1fr] gap-3 p-3 h-[calc(100%-1.75rem)]">
-            <div className="rounded-lg bg-purple-500/10 flex flex-col items-center justify-center">
-              <div className="w-12 h-12 rounded-full border-[7px] border-purple-500 border-r-purple-200 dark:border-r-purple-950" />
-              <div className="h-1.5 w-12 bg-purple-500/20 rounded mt-2" />
-            </div>
-            <div className="space-y-2">
-              <div className="grid grid-cols-2 gap-2">
-                <div className="h-8 rounded bg-fuchsia-500/10" />
-                <div className="h-8 rounded bg-purple-500/10" />
-              </div>
-              <div className="h-12 rounded bg-gradient-to-r from-purple-500/15 to-fuchsia-500/10 flex items-end gap-1 p-2">
-                {[50, 85, 65, 95, 75].map((height) => (
-                  <span
-                    key={height}
-                    className="flex-1 bg-purple-500 rounded-t"
-                    style={{ height: `${height}%` }}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+function ProjectImage({ project }: { project: Project }) {
+  const image = project.images[0];
 
   return (
-    <div
-      className="h-44 p-5 bg-gradient-to-br from-emerald-500/20 via-cyan-500/10 to-transparent border-b border-slate-200 dark:border-white/10"
-      aria-hidden="true"
+    <a
+      href={image.src}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Abrir captura: ${image.alt}`}
+      className="relative block aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-white/10"
     >
-      <div className="h-full rounded-xl bg-white/80 dark:bg-slate-950/60 border border-white/70 dark:border-white/10 p-4 shadow-sm flex items-center justify-between gap-2">
-        <div className="w-14 h-14 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl">
-          ✉
-        </div>
-        <div className="flex-1 flex items-center">
-          <div className="h-px flex-1 bg-emerald-500/30" />
-          <span className="text-emerald-500 px-1">›</span>
-          <div className="h-px flex-1 bg-emerald-500/30" />
-        </div>
-        <div className="space-y-2">
-          <div className="w-16 h-8 rounded-lg bg-cyan-500/15 flex items-center justify-center text-cyan-600 text-xs">
-            Webhook
-          </div>
-          <div className="w-16 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-600 text-xs">
-            Envío ✓
-          </div>
-        </div>
-      </div>
-    </div>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes="(max-width: 1024px) 100vw, 370px"
+        className="object-cover object-top group-hover:scale-[1.02] transition duration-300 motion-reduce:transform-none"
+      />
+      <span className="absolute bottom-3 left-3 rounded-full bg-slate-950/75 text-white text-[10px] font-medium px-3 py-1.5 backdrop-blur">
+        Captura real del proyecto
+      </span>
+    </a>
   );
 }

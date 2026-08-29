@@ -11,7 +11,7 @@ const experiences = [
     achievements: [
       "Administración y evolución de SMART PDV como vínculo entre clientes, equipos de campo, operaciones y tecnología.",
       "Dashboards en Power BI y Microsoft Fabric para más de 15 clientes de outsourcing.",
-      "Modelado de operaciones de cientos de usuarios, con hasta 7.958 visitas mensuales y seguimiento de KPIs.",
+      "Sistemas implementados que generan más de 7.500 registros mensuales para el seguimiento de operaciones y KPIs.",
       "Aplicaciones e integraciones con AppSheet, Apps Script, Node.js, Express, SQL, correo y WhatsApp.",
     ],
   },
@@ -91,15 +91,9 @@ const skillGroups = [
 
 const metrics = [
   { value: "15+", label: "clientes de outsourcing" },
-  { value: "7.958", label: "visitas modeladas al mes" },
+  { value: "+7.500", label: "registros generados al mes" },
   { value: "2021–2025", label: "Ingeniería de Sistemas" },
   { value: "End-to-end", label: "análisis, desarrollo y soporte" },
-];
-
-const recognitions = [
-  "3.er lugar en la 1.ª Competencia Internacional de Robótica, categoría Robofut.",
-  "Evaluador de la 12.ª Olimpiada Científica Estudiantil Plurinacional, área de Robótica.",
-  "Participante de la 3.ª Olimpiada Boliviana de Ciencia y Tecnología – IA Robotic Sudam.",
 ];
 
 export default function About() {
@@ -252,7 +246,7 @@ export default function About() {
           </div>
         </section>
 
-        <section className="grid lg:grid-cols-2 gap-5">
+        <section className="max-w-3xl mx-auto">
           <InfoPanel title="Educación y formación" icon="⌁">
             <p className="font-semibold text-slate-800 dark:text-slate-100">
               Licenciatura en Ingeniería de Sistemas
@@ -266,13 +260,6 @@ export default function About() {
               </li>
               <li>MySQL Server – Crehana</li>
               <li>Taller de Reporting Services – UPDS</li>
-            </ul>
-          </InfoPanel>
-          <InfoPanel title="Reconocimientos" icon="✦">
-            <ul className="space-y-3">
-              {recognitions.map((recognition) => (
-                <li key={recognition}>{recognition}</li>
-              ))}
             </ul>
           </InfoPanel>
         </section>

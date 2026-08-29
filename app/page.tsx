@@ -15,7 +15,7 @@ const tech = [
 
 const metrics = [
   { value: "15+", label: "clientes atendidos" },
-  { value: "7.958", label: "visitas/mes modeladas" },
+  { value: "+7.500", label: "registros mensuales generados" },
   { value: "3", label: "áreas de especialidad" },
 ];
 

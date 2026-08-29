@@ -22,12 +22,8 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto flex items-center justify-between px-5 sm:px-6 py-3.5">
         {/* LOGO */}
 
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-md bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-sm font-bold">
-            RB
-          </div>
-
-          <span className="font-semibold text-slate-800 dark:text-slate-200">
+        <Link href="/" className="flex items-center">
+          <span className="font-semibold text-lg tracking-tight text-slate-800 dark:text-slate-200">
             Roger Bilbao
           </span>
         </Link>
