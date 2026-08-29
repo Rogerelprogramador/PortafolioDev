@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import Navbar from "./components/Navbar";
 import "./globals.css";
 export const metadata: Metadata = {
@@ -18,7 +19,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light"}catch(e){}})();`}
+        </Script>
+      </head>
       <body className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
         {/* Fondo estilo glow */}
 
@@ -32,11 +38,34 @@ export default function RootLayout({
 
         <Navbar />
 
-        <main className="pt-24 px-6 max-w-7xl mx-auto">{children}</main>
+        <main className="pt-20 px-5 sm:px-6 max-w-7xl mx-auto">{children}</main>
 
-        <footer className="mt-24 border-t border-slate-200 dark:border-slate-800 py-6 text-center text-sm text-slate-500">
-          © {new Date().getFullYear()} Roger Bilbao. Todos los derechos
-          reservados.
+        <footer className="mt-20 border-t border-slate-200 dark:border-slate-800 py-8 text-sm text-slate-500">
+          <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+              <p className="font-medium text-slate-700 dark:text-slate-300">
+                Roger Bilbao Quiroz
+              </p>
+              <p>Data & Automation Developer · BI Analyst</p>
+            </div>
+            <div className="flex items-center gap-5">
+              <a
+                href="mailto:rogerbilbaoquiroz@gmail.com"
+                className="hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+              >
+                Correo
+              </a>
+              <a
+                href="https://linkedin.com/in/rogerbilbaois"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+              >
+                LinkedIn
+              </a>
+              <span>© {new Date().getFullYear()}</span>
+            </div>
+          </div>
         </footer>
       </body>
     </html>
