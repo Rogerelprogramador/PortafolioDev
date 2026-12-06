@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* Variante oscura controlada por la clase "dark" en <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind revisa estos archivos para generar solo las clases que usas */
+@source "../*.html";
+@source "../js/*.js";
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgb(99 102 241 / 0.25);
+}
+
+/* Aparición suave al hacer scroll (la activa js/main.js) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Modales de galería: entrada y salida suaves */
+dialog[data-gallery] {
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    display 0.28s allow-discrete,
+    overlay 0.28s allow-discrete;
+}
+
+dialog[data-gallery][open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  dialog[data-gallery][open] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+dialog[data-gallery]::backdrop {
+  transition:
+    background-color 0.28s ease,
+    display 0.28s allow-discrete,
+    overlay 0.28s allow-discrete;
+}
+
+@starting-style {
+  dialog[data-gallery][open]::backdrop {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  dialog[data-gallery],
+  dialog[data-gallery]::backdrop {
+    transition: none;
+  }
+}

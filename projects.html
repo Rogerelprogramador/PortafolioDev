@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proyectos | Roger Bilbao Quiroz</title>
+    <meta name="description" content="Casos de estudio: BIs de monitoreo para operaciones, portal de dashboards Power BI y plataforma de reclutamiento ATS." />
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          var d = t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", d);
+          document.documentElement.style.colorScheme = d ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body class="min-h-screen bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
+    <header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-white/10 dark:bg-slate-950/90">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-6">
+        <a href="index.html" class="text-lg font-semibold tracking-tight">Roger Bilbao</a>
+
+        <nav class="hidden items-center gap-8 text-sm md:flex" aria-label="Principal">
+          <a href="index.html" class="text-slate-600 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400">Inicio</a>
+          <a href="about.html" class="text-slate-600 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400">Sobre mí</a>
+          <a href="projects.html" aria-current="page" class="font-medium text-indigo-600 dark:text-indigo-400">Proyectos</a>
+          <a href="contact.html" class="text-slate-600 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400">Contacto</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" class="flex h-10 w-10 items-center justify-center rounded-lg transition hover:bg-slate-100 dark:hover:bg-white/10" aria-label="Cambiar tema">
+            <i id="theme-icon" class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+          <a href="contact.html" class="hidden rounded-lg bg-indigo-600 px-4 py-2 text-sm text-white transition hover:bg-indigo-700 md:inline-block">Contactar</a>
+          <button id="menu-toggle" type="button" class="flex h-10 w-10 items-center justify-center rounded-lg transition hover:bg-slate-100 dark:hover:bg-white/10 md:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu" class="hidden border-t border-slate-200 bg-white dark:border-white/10 dark:bg-slate-950 md:hidden" aria-label="Móvil">
+        <div class="flex flex-col gap-1 px-5 py-4">
+          <a href="index.html" class="rounded-lg px-4 py-3 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10">Inicio</a>
+          <a href="about.html" class="rounded-lg px-4 py-3 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10">Sobre mí</a>
+          <a href="projects.html" aria-current="page" class="rounded-lg bg-indigo-500/10 px-4 py-3 text-indigo-600 dark:text-indigo-400">Proyectos</a>
+          <a href="contact.html" class="rounded-lg px-4 py-3 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10">Contacto</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-5 pb-12 pt-28 sm:px-6 md:pt-32">
+      <section class="reveal mb-12 max-w-3xl md:mb-16">
+        <h1 class="mb-4 text-4xl font-bold tracking-tight md:text-5xl">Algunos proyectos</h1>
+        <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+          Casos donde diseñé la solución de punta a punta: el problema de negocio, la arquitectura, el despliegue y el resultado.
+        </p>
+      </section>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <!-- Proyecto 1 -->
+        <article class="reveal flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-white/[0.03]">
+          <button type="button" data-gallery-open="gallery-operaciones" class="group relative block aspect-[16/9] w-full overflow-hidden border-b border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-slate-900" aria-haspopup="dialog" aria-label="Ver galería del proyecto de monitoreo">
+            <img src="assets/dashboard-operaciones-campo.png" alt="Dashboard de asistencia, visitas, geolocalización y evidencia fotográfica" width="720" height="405" loading="lazy" class="h-full w-full object-cover object-top transition group-hover:scale-[1.02]" />
+            <span class="absolute bottom-3 left-3 rounded-full bg-slate-950/75 px-3 py-1.5 text-xs font-medium text-white">Ver galería</span>
+          </button>
+          <div class="flex flex-1 flex-col p-6">
+            <p class="mb-2 text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400">OPERACIONES, TRADE MARKETING Y AUTOMATIZACIÓN</p>
+            <h2 class="mb-3 text-xl font-semibold leading-snug">BIs de monitoreo integral para operaciones</h2>
+            <p class="mb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              Diseñé los módulos de visitas, asistencia, inventario, reportería de trade marketing, geolocalización y control de cumplimiento, conectados a dashboards de seguimiento operativo. Modelé los datos en un esquema estrella en SQL, con tablas de hechos de visitas y ventas y dimensiones de punto de venta, producto, mercado y tiempo, que alimenta los modelos de Power BI.
+            </p>
+            <div class="mb-5">
+              <p class="text-2xl font-bold text-slate-900 dark:text-white">15+</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400">clientes de outsourcing con dashboards de seguimiento</p>
+            </div>
+            <ul class="flex flex-wrap gap-2">
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">AppSheet</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">Google Apps Script</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">Power BI</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">Microsoft Fabric</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">SQL</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">Modelo estrella</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Proyecto 2 -->
+        <article class="reveal flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-white/[0.03]">
+          <button type="button" data-gallery-open="gallery-portal" class="group relative block aspect-[16/9] w-full overflow-hidden border-b border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-slate-900" aria-haspopup="dialog" aria-label="Ver imagen del portal de dashboards">
+            <img src="assets/portal-business-intelligence.png" alt="Portal web con catálogo centralizado de dashboards de Power BI" width="720" height="405" loading="lazy" class="h-full w-full object-cover object-top transition group-hover:scale-[1.02]" />
+            <span class="absolute bottom-3 left-3 rounded-full bg-slate-950/75 px-3 py-1.5 text-xs font-medium text-white">Ver imagen</span>
+          </button>
+          <div class="flex flex-1 flex-col p-6">
+            <p class="mb-2 text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400">BUSINESS INTELLIGENCE Y AUTOMATIZACIÓN</p>
+            <h2 class="mb-3 text-xl font-semibold leading-snug">Portal web para distribuir dashboards de Power BI</h2>
+            <p class="mb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              Diseñé un portal que embebe, tokeniza y distribuye los dashboards de Power BI de forma centralizada, con autenticación en Azure AD.
+            </p>
+            <div class="mb-5">
+              <p class="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white"><span class="text-slate-400 line-through dark:text-slate-500">200 USD</span><svg class="h-5 w-5 shrink-0 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg><span>14 USD</span></p>
+              <p class="text-sm text-slate-500 dark:text-slate-400">al mes, de licencias a portal</p>
+            </div>
+            <ul class="flex flex-wrap gap-2">
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">Power BI Embedded</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">Azure AD</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">Render</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">Node.js</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Proyecto 3 -->
+        <article class="reveal flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-white/[0.03]">
+          <button type="button" data-gallery-open="gallery-ats" class="group relative block aspect-[16/9] w-full overflow-hidden border-b border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-slate-900" aria-haspopup="dialog" aria-label="Ver imagen de la plataforma ATS">
+            <img src="assets/ats-empleate.png" alt="Portal de empleo de Human Value y BPO Center con vacantes disponibles" width="1332" height="641" loading="lazy" class="h-full w-full object-cover object-top transition group-hover:scale-[1.02]" />
+            <span class="absolute bottom-3 left-3 rounded-full bg-slate-950/75 px-3 py-1.5 text-xs font-medium text-white">Ver imagen</span>
+          </button>
+          <div class="flex flex-1 flex-col p-6">
+            <p class="mb-2 text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400">DESARROLLO DE SOFTWARE Y PEOPLE ANALYTICS</p>
+            <h2 class="mb-3 text-xl font-semibold leading-snug">Plataforma de reclutamiento ATS (tipo Trabajito, Trabajopolis)</h2>
+            <p class="mb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              Desarrollé la plataforma de reclutamiento de Human Value y BPO Center para publicar vacantes y gestionar postulaciones: formularios públicos por país, panel de seguimiento tipo kanban, preguntas de filtro y accesos por rol.
+            </p>
+            <div class="mb-5">
+              <p class="text-2xl font-bold text-slate-900 dark:text-white">Tipo Trabajito</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400">panel de seguimiento de postulaciones tipo kanban</p>
+            </div>
+            <ul class="flex flex-wrap gap-2">
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">Node.js</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">PostgreSQL</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">HTML</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/5 dark:text-slate-300">CSS</li>
+            </ul>
+            <a href="https://empleate.humanvalue.com.bo" target="_blank" rel="noopener noreferrer" class="mt-auto pt-4 text-sm font-medium text-indigo-600 underline-offset-4 hover:underline dark:text-indigo-400">Ver sitio en producción <svg class="ml-1 inline-block h-3.5 w-3.5 align-[-1px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></a>
+          </div>
+        </article>
+      </div>
+
+      <p class="reveal mt-12 text-slate-600 dark:text-slate-400 md:mt-16">
+        ¿Tienes un proceso que podría funcionar mejor?
+        <a href="contact.html" class="font-medium text-indigo-600 underline-offset-4 hover:underline dark:text-indigo-400">Escríbeme</a>.
+      </p>
+    </main>
+
+    <footer class="mt-24 border-t border-slate-200 py-8 text-sm text-slate-500 dark:border-slate-800">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-center sm:flex-row sm:text-left">
+        <div>
+          <p class="font-medium text-slate-700 dark:text-slate-300">Roger Bilbao Quiroz</p>
+          <p>Desarrollador Fullstack · Automatización · Analista de Datos</p>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="mailto:rogerbilbaoquiroz@gmail.com" class="transition hover:text-indigo-600 dark:hover:text-indigo-400">Correo</a>
+          <a href="https://linkedin.com/in/rogerbilbaois" target="_blank" rel="noopener noreferrer" class="transition hover:text-indigo-600 dark:hover:text-indigo-400">LinkedIn</a>
+          <span>© 2026</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal 1: monitoreo de operaciones (3 slides) -->
+    <dialog id="gallery-operaciones" data-gallery aria-labelledby="gallery-operaciones-title" class="m-auto w-[min(94vw,1000px)] rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-black/70 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 px-5 py-3 dark:border-white/10">
+        <h2 id="gallery-operaciones-title" class="font-semibold">BIs de monitoreo integral para operaciones</h2>
+        <button type="button" data-gallery-close class="flex h-9 w-9 items-center justify-center rounded-lg transition hover:bg-slate-100 dark:hover:bg-white/10" aria-label="Cerrar galería">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div>
+        <section data-slide class="p-6">
+          <img src="assets/logos/clientes.png" alt="Clientes que operan con estas soluciones: Essity, Xiaomi, Embol, Belcorp, Delizia, Proesa, Tiendas 3B, Copelme, Human Value y Ajinomoto" class="mx-auto block max-h-[62vh] w-auto max-w-full rounded-lg border border-slate-200 bg-white dark:border-white/10" />
+        </section>
+
+        <section data-slide hidden class="p-6">
+          <img src="assets/dashboard-operaciones-campo.png" alt="Dashboard de asistencia, visitas, geolocalización y evidencia fotográfica" class="mx-auto block max-h-[62vh] w-auto max-w-full rounded-lg border border-slate-200 dark:border-white/10" />
+        </section>
+
+        <section data-slide hidden class="p-6">
+          <img src="assets/dashboard-ventas-trade-marketing.png" alt="Dashboard de ventas e impulsación por mercado, producto y departamento" class="mx-auto block max-h-[62vh] w-auto max-w-full rounded-lg border border-slate-200 dark:border-white/10" />
+        </section>
+      </div>
+
+      <div data-gallery-nav class="flex items-center justify-between border-t border-slate-200 px-5 py-3 dark:border-white/10">
+        <button type="button" data-gallery-prev class="rounded-lg px-3 py-2 text-sm font-medium text-indigo-600 transition hover:bg-slate-100 dark:text-indigo-400 dark:hover:bg-white/10">← Anterior</button>
+        <div data-dots class="flex items-center gap-2" aria-hidden="true"></div>
+        <button type="button" data-gallery-next class="rounded-lg px-3 py-2 text-sm font-medium text-indigo-600 transition hover:bg-slate-100 dark:text-indigo-400 dark:hover:bg-white/10">Siguiente →</button>
+      </div>
+    </dialog>
+
+    <!-- Modal 2: portal BI (1 slide) -->
+    <dialog id="gallery-portal" data-gallery aria-labelledby="gallery-portal-title" class="m-auto w-[min(94vw,1000px)] rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-black/70 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 px-5 py-3 dark:border-white/10">
+        <h2 id="gallery-portal-title" class="font-semibold">Portal web para distribuir dashboards de Power BI</h2>
+        <button type="button" data-gallery-close class="flex h-9 w-9 items-center justify-center rounded-lg transition hover:bg-slate-100 dark:hover:bg-white/10" aria-label="Cerrar galería">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div>
+        <section data-slide class="p-6">
+          <img src="assets/portal-business-intelligence.png" alt="Portal web con catálogo centralizado de dashboards de Power BI" class="mx-auto block max-h-[62vh] w-auto max-w-full rounded-lg border border-slate-200 dark:border-white/10" />
+        </section>
+      </div>
+
+      <div data-gallery-nav class="flex items-center justify-between border-t border-slate-200 px-5 py-3 dark:border-white/10">
+        <button type="button" data-gallery-prev class="rounded-lg px-3 py-2 text-sm font-medium text-indigo-600 transition hover:bg-slate-100 dark:text-indigo-400 dark:hover:bg-white/10">← Anterior</button>
+        <div data-dots class="flex items-center gap-2" aria-hidden="true"></div>
+        <button type="button" data-gallery-next class="rounded-lg px-3 py-2 text-sm font-medium text-indigo-600 transition hover:bg-slate-100 dark:text-indigo-400 dark:hover:bg-white/10">Siguiente →</button>
+      </div>
+    </dialog>
+
+    <!-- Modal 3: plataforma ATS (1 slide) -->
+    <dialog id="gallery-ats" data-gallery aria-labelledby="gallery-ats-title" class="m-auto w-[min(94vw,1000px)] rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-black/70 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 px-5 py-3 dark:border-white/10">
+        <h2 id="gallery-ats-title" class="font-semibold">Plataforma de reclutamiento ATS</h2>
+        <button type="button" data-gallery-close class="flex h-9 w-9 items-center justify-center rounded-lg transition hover:bg-slate-100 dark:hover:bg-white/10" aria-label="Cerrar galería">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div>
+        <section data-slide class="p-6">
+          <img src="assets/ats-empleate.png" alt="Portal de empleo de Human Value y BPO Center con vacantes disponibles" class="mx-auto block max-h-[62vh] w-auto max-w-full rounded-lg border border-slate-200 dark:border-white/10" />
+        </section>
+      </div>
+
+      <div data-gallery-nav class="flex items-center justify-between border-t border-slate-200 px-5 py-3 dark:border-white/10">
+        <button type="button" data-gallery-prev class="rounded-lg px-3 py-2 text-sm font-medium text-indigo-600 transition hover:bg-slate-100 dark:text-indigo-400 dark:hover:bg-white/10">← Anterior</button>
+        <div data-dots class="flex items-center gap-2" aria-hidden="true"></div>
+        <button type="button" data-gallery-next class="rounded-lg px-3 py-2 text-sm font-medium text-indigo-600 transition hover:bg-slate-100 dark:text-indigo-400 dark:hover:bg-white/10">Siguiente →</button>
+      </div>
+    </dialog>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
